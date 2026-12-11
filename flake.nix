@@ -1,10 +1,11 @@
 {
   description = "NixOS configuration for devz0ne (r3z's laptop)";
+  # Ini laptop kerja, jadi fokus stable channel saja biar lebih bisa di prediksi
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {
