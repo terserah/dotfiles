@@ -18,6 +18,7 @@
     wget
     wl-clipboard
     alacritty
+    podman-compose
     noctalia
     fuzzel
     xwayland-satellite
