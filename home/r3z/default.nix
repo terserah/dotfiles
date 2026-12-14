@@ -2,7 +2,7 @@
 {
   imports = [
     inputs.nixvim.homeModules.nixvim
-    ./modules/nixvim.nix
+    ./modules/nixvim
     ./modules/alacritty.nix
     ./modules/gtk.nix
     ./modules/tmux.nix

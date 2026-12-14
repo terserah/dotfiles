@@ -1,0 +1,37 @@
+% presentation.tex — Gaya presentasi/handout untuk dokumen modul.
+% Dimuat HANYA bila frontmatter meminta (running-header: true).
+% Lihat: md-to-pdf/default.nix
+% CATATAN: jangan pakai titlesec di sini — tidak diperlukan dan
+% berisiko mengganggu \sectionmark. Header kiri diisi manual via
+% \markboth oleh section-break.lua karena paket bookmark (bawaan
+% template pandoc) menetralkan jalur \sectionmark standar.
+\usepackage{fancyhdr}
+\usepackage{fancyvrb}
+\fvset{fontsize=\small, baselinestretch=1.0}
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+% Kiri: judul seksi (ditandai manual); kanan: judul dokumen bersih.
+% Seluruh blok butuh \makeatletter karena nama-macro ber-@ dipakai di preamble.
+\makeatletter
+% Salinan bersih selalu terdefinisi (untuk md tanpa title).
+\ifdefined\@cleanmtitle\else\def\@cleanmtitle{}\fi
+\ifdefined\@cleanmsubtitle\else\def\@cleanmsubtitle{}\fi
+% Simpan judul bersih saat \title template dipanggil (kode ini jalan duluan).
+\let\origmodultitle\title
+\renewcommand{\title}[1]{\origmodultitle{#1}\gdef\@cleanmtitle{#1}}
+% Ambil alih \subtitle template (yang memakai \providecommand sehingga
+% definisi ini menang): perilaku halaman judul dipertahankan (tempel ke
+% \@title), plus salinan bersih. Tanpa ini \@title kena \par (rusak di
+% header) lalu dikosongkan \maketitle.
+\newcommand{\subtitle}[1]{%
+  \gdef\@cleanmsubtitle{#1}%
+  \g@addto@macro\@title{\par{\large #1\par}}%
+}
+\fancyhead[L]{\small\textsc{\nouppercase{\leftmark}}}
+\fancyhead[R]{\small\textsc{\@cleanmtitle}}
+\makeatother
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{26pt}

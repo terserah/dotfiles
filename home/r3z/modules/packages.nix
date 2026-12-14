@@ -2,12 +2,13 @@
 {
   home.packages = with pkgs; [
     android-studio
-    jetbrains.datagrip
+    datagrip
     vscode
     nautilus
     mpv
     pandoc
     # scheme-small + paket untuk code block dan inline code di PDF.
+    # fancyhdr/fancyvrb dipakai presentation.tex (running-header).
     (texliveSmall.withPackages (ps: [
       ps.tcolorbox
       ps.pdfcol
@@ -17,6 +18,8 @@
       ps.luacolor
       ps.lualatex-math
       ps.selnolig
+      ps.fancyhdr
+      ps.fancyvrb
     ]))
     loupe
     libreoffice
