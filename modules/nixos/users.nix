@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+r pkgs, ... }:
 {
   programs.zsh.enable = true;
   security.sudo.wheelNeedsPassword = false;
@@ -11,7 +11,7 @@
       "audio"
       "video"
       "disk"
-      "docker"
+      "podman"
       "libvirtd"
     ];
     packages = with pkgs; [
