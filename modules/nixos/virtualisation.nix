@@ -12,5 +12,11 @@
     dockerCompat = true; # Creates a symlink from docker to podman
     defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
   };
-  virtualisation.containers.registries.search = [ "docker.io" ];
+  virtualisation.containers.registries.settings = {
+    registries = {
+      search = [
+        "docker.io"
+      ];
+    };
+  };
 }
