@@ -16,37 +16,31 @@
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/da05eac8-76c9-48a6-b33b-579b0fd5583b";
       fsType = "btrfs";
-      options = [ "subvol=@" ];
+      options = [ "subvol=@" "compress=zstd" "noatime" ];
     };
 
   fileSystems."/data" =
     { device = "/dev/disk/by-uuid/da05eac8-76c9-48a6-b33b-579b0fd5583b";
       fsType = "btrfs";
-      options = [ "subvol=@data" ];
-    };
-
-  fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/da05eac8-76c9-48a6-b33b-579b0fd5583b";
-      fsType = "btrfs";
-      options = [ "subvol=@nix" ];
+      options = [ "subvol=@data" "compress=zstd" "noatime"  ];
     };
 
   fileSystems."/home" =
     { device = "/dev/disk/by-uuid/da05eac8-76c9-48a6-b33b-579b0fd5583b";
       fsType = "btrfs";
-      options = [ "subvol=@home" ];
+      options = [ "subvol=@home"  "compress=zstd" "noatime" ];
     };
 
-  fileSystems."/var/log" =
+  fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/da05eac8-76c9-48a6-b33b-579b0fd5583b";
       fsType = "btrfs";
-      options = [ "subvol=@log" ];
+      options = [ "subvol=@nix"  "compress=zstd" "noatime" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/49CE-D49E";
+    { device = "/dev/disk/by-uuid/2B12-109D";
       fsType = "vfat";
-      options = [ "fmask=0022" "dmask=0022" ];
+      options = [ "umask=0077" ];
     };
 
   swapDevices = [ ];
