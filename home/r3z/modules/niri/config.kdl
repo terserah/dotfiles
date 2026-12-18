@@ -362,7 +362,9 @@ window-rule {
 }
 
 window-rule {
-    match app-id="Zoom Workplace" title=".*menu.*"
+    match app-id="Zoom"
+    exclude title=r#"^Zoom Workplace"#
+    exclude title=r#"^Meeting$"#
     open-floating true
     min-width 250
     open-focused true
@@ -395,14 +397,6 @@ window-rule {
 window-rule {
     match app-id=r#"org.mozilla.firefox"#
     open-maximized true
-}
-
-window-rule {
-    match app-id=r#"^Zoom$"#
-    exclude title=r#"^Zoom Workplace"#
-    exclude title=r#"^Meeting$"#
-
-    open-floating true
 }
 
 binds {
